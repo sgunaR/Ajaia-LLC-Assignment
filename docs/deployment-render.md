@@ -23,10 +23,35 @@ After deploy, set **`SESSION_SECRET`** in the dashboard if you did not use `gene
 
 Swagger: `https://<your-service>.onrender.com/api-docs`
 
-## Option B — Manual Web Service
+## Option B — Docker Web Service (manual UI)
+
+Use this if Render shows **Language: Docker** for your repo.
+
+| Setting | Value |
+|---------|--------|
+| **Branch** | `main` |
+| **Compute** | **Starter ($7/mo) or higher** — not Free |
+| **Env `SESSION_SECRET`** | Random string, **≥ 32 characters** |
+| **Env `DATABASE_URL`** | `file:/data/prod.db` (optional; Dockerfile default) |
+| **Do not set `PORT` manually** | Render injects `PORT`; `docker-entrypoint.sh` uses it |
+
+**Advanced → Disk (required)**
+
+| Field | Value |
+|-------|--------|
+| Mount path | `/data` |
+| Size | 1 GB |
+
+Our `Dockerfile` stores SQLite at `file:/data/prod.db`. Without a disk, data is lost on every deploy.
+
+**Health check path (optional):** `/login`
+
+After deploy: `https://<service>.onrender.com/login` and `/api-docs`.
+
+## Option C — Manual Node Web Service
 
 1. **New** → **Web Service** → connect repo.
-2. **Runtime:** Node  
+2. **Runtime:** Node (not Docker)
 3. **Build command:** `npm ci && npm run build`  
 4. **Start command:** `bash scripts/render-start.sh`  
 5. **Environment:**
