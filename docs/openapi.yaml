@@ -1,0 +1,409 @@
+openapi: 3.0.3
+info:
+  title: Ajaia Docs API
+  description: |
+    REST API for the collaborative document editor demo.
+
+    **Authentication:** Session cookie (`ajaia_docs_session`) set by `POST /api/auth/login`.
+    Browser `fetch` sends cookies automatically; use a cookie jar with curl (see docs/api.md).
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: Local dev (`npm run dev` or Docker on port 3000)
+
+tags:
+  - name: Auth
+  - name: Users
+  - name: Documents
+  - name: Sharing
+  - name: Import
+
+paths:
+  /api/users:
+    get:
+      tags: [Users]
+      summary: List demo users (login picker)
+      security: []
+      responses:
+        "200":
+          description: Demo users
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  users:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/UserPublic"
+
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Sign in as a demo user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  example: alice@ajaia.demo
+      responses:
+        "200":
+          description: Session cookie set
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: "#/components/schemas/UserPublic"
+        "404":
+          $ref: "#/components/responses/Error"
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Clear session
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Current user
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: "#/components/schemas/UserPublic"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: "null"
+
+  /api/documents:
+    get:
+      tags: [Documents]
+      summary: List owned and shared documents
+      responses:
+        "200":
+          description: Document lists
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  owned:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DocumentListItem"
+                  shared:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/DocumentListItem"
+        "401":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [Documents]
+      summary: Create empty document
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+                  description: TipTap JSON string
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  document:
+                    $ref: "#/components/schemas/Document"
+        "401":
+          $ref: "#/components/responses/Error"
+
+  /api/documents/{id}:
+    parameters:
+      - $ref: "#/components/parameters/DocumentId"
+    get:
+      tags: [Documents]
+      summary: Get document (owner or share)
+      responses:
+        "200":
+          description: Document with access flags
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  document:
+                    $ref: "#/components/schemas/DocumentDetail"
+                  access:
+                    type: object
+                    properties:
+                      isOwner:
+                        type: boolean
+                      canEdit:
+                        type: boolean
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+    patch:
+      tags: [Documents]
+      summary: Update title and/or content
+      description: |
+        Collaborators may update `content` only. Title changes require ownership (403 if non-owner changes title).
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+                  description: TipTap JSON string
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  document:
+                    $ref: "#/components/schemas/Document"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+    delete:
+      tags: [Documents]
+      summary: Delete document (owner only)
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+        "404":
+          $ref: "#/components/responses/Error"
+
+  /api/documents/{id}/share:
+    parameters:
+      - $ref: "#/components/parameters/DocumentId"
+    get:
+      tags: [Sharing]
+      summary: List share candidates and current shares (owner)
+      responses:
+        "200":
+          description: Users and shares
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  users:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/UserPublic"
+                  shares:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sharedWith:
+                          $ref: "#/components/schemas/UserPublic"
+        "404":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [Sharing]
+      summary: Grant access to another user (owner)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId]
+              properties:
+                userId:
+                  type: string
+                  description: CUID of demo user
+      responses:
+        "201":
+          description: Share created
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+
+  /api/documents/import:
+    post:
+      tags: [Import]
+      summary: Import file as new doc or append to existing
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                documentId:
+                  type: string
+                  description: If set, append imported content to this document
+      responses:
+        "201":
+          description: New document created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mode:
+                    type: string
+                    enum: [created, merged]
+                  document:
+                    $ref: "#/components/schemas/Document"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: ajaia_docs_session
+      description: Set automatically by POST /api/auth/login
+
+  security:
+    - sessionCookie: []
+
+  parameters:
+    DocumentId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
+
+  schemas:
+    ErrorBody:
+      type: object
+      properties:
+        error:
+          type: string
+
+    UserPublic:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        ownerId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    DocumentListItem:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        updatedAt:
+          type: string
+        owner:
+          type: object
+          properties:
+            name:
+              type: string
+            email:
+              type: string
+
+    DocumentDetail:
+      allOf:
+        - $ref: "#/components/schemas/Document"
+        - type: object
+          properties:
+            owner:
+              $ref: "#/components/schemas/UserPublic"
+            shares:
+              type: array
+              items:
+                type: object

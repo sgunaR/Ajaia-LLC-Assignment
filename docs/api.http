@@ -1,0 +1,72 @@
+# Ajaia Docs — REST Client (humao.rest-client)
+# @baseUrl = http://localhost:3000
+
+@baseUrl = http://localhost:3000
+
+### List demo users (no auth)
+GET {{baseUrl}}/api/users
+
+### Login as Alice (saves cookies for this file)
+# @name loginAlice
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alice@ajaia.demo"
+}
+
+### Current user
+GET {{baseUrl}}/api/auth/me
+
+### List documents (owned + shared)
+GET {{baseUrl}}/api/documents
+
+### Create document
+# @name createDoc
+POST {{baseUrl}}/api/documents
+Content-Type: application/json
+
+{
+  "title": "REST Client test"
+}
+
+### Get document — set id after create
+@documentId = {{createDoc.response.body.document.id}}
+GET {{baseUrl}}/api/documents/{{documentId}}
+
+### Update content (minimal TipTap JSON)
+PATCH {{baseUrl}}/api/documents/{{documentId}}
+Content-Type: application/json
+
+{
+  "title": "REST Client test",
+  "content": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Updated via api.http\"}]}]}"
+}
+
+### Share dialog data (owner only)
+GET {{baseUrl}}/api/documents/{{documentId}}/share
+
+### Import file (new document) — path relative to this file
+POST {{baseUrl}}/api/documents/import
+Content-Type: multipart/form-data; boundary=----ajaiaForm
+
+------ajaiaForm
+Content-Disposition: form-data; name="file"; filename="welcome.md"
+Content-Type: text/markdown
+
+< ../samples/welcome.md
+------ajaiaForm--
+
+### Logout
+POST {{baseUrl}}/api/auth/logout
+
+### ---
+### Login as Bob (separate session — run after logout or use another cookie store)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "bob@ajaia.demo"
+}
+
+GET {{baseUrl}}/api/documents

@@ -20,6 +20,9 @@
 # production
 /build
 
+# Next.js may regenerate this at repo root on `next dev`; canonical guide is docs/AGENTS.md
+/AGENTS.md
+
 # misc
 .DS_Store
 *.pem
@@ -32,6 +35,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# sqlite
+*.db
+*.db-journal
+prisma/*.db
 
 # vercel
 .vercel

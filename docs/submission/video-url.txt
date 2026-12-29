@@ -1,0 +1,10 @@
+Replace this file with your public walkthrough link before submission.
+
+Example: https://youtu.be/YOUR_VIDEO_ID
+
+Suggested video outline (3–5 minutes):
+1. Login as Alice and show dashboard (owned vs shared)
+2. Create/edit document with formatting and auto-save
+3. Share with Bob, switch user, edit shared doc
+4. Import a .md or .txt file
+5. Brief architecture + what you deprioritized + how AI helped
