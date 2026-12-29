@@ -20,9 +20,6 @@
 # production
 /build
 
-# Next.js may regenerate this at repo root on `next dev`; canonical guide is docs/AGENTS.md
-/AGENTS.md
-
 # misc
 .DS_Store
 *.pem

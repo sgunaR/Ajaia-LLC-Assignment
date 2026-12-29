@@ -1,6 +1,6 @@
 # Documentation
 
-All project documentation lives here. The repository root has only **[README.md](../README.md)** as Markdown.
+Project docs live here. Root also has **[README.md](../README.md)** and **[AGENTS.md](../AGENTS.md)**.
 
 ## Map
 
@@ -10,7 +10,7 @@ All project documentation lives here. The repository root has only **[README.md]
 | [api.md](./api.md) | Engineers, reviewers | REST API; local Swagger at `/api-docs` |
 | [openapi.yaml](./openapi.yaml) | Tools | OpenAPI 3 spec (Swagger UI import) |
 | [api.http](./api.http) | Local testing | VS Code REST Client requests |
-| [AGENTS.md](./AGENTS.md) | AI agents | Product context, stack, structure, patterns |
+| [../AGENTS.md](../AGENTS.md) | AI agents | Product context, stack, structure, patterns |
 | [architecture.md](./architecture.md) | Reviewers, engineers | Scope, tradeoffs, data model, key code paths |
 | [ai-workflow.md](./ai-workflow.md) | Reviewers | How AI tools were used on this assignment |
 | [submission/checklist.md](./submission/checklist.md) | You, reviewers | Submission checklist (replaces root `SUBMISSION.md`) |
@@ -28,4 +28,4 @@ All project documentation lives here. The repository root has only **[README.md]
 1. **Run the app** — [README § Local setup](../README.md#local-setup)
 2. **Understand choices** — [architecture.md](./architecture.md)
 3. **Prepare submission** — [submission/checklist.md](./submission/checklist.md)
-4. **Extend the codebase** — [AGENTS.md](./AGENTS.md)
+4. **Extend the codebase** — [AGENTS.md](../AGENTS.md)

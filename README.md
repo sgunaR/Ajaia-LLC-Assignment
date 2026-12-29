@@ -122,7 +122,7 @@ docker run -d -p 3000:3000 -v ajaia-data:/data \
 
 ## Documentation
 
-All Markdown except this file lives under **`docs/`**.
+Root Markdown: **`README.md`**, **`AGENTS.md`**. Other docs live under **`docs/`**.
 
 | Doc | Link |
 |-----|------|
@@ -131,4 +131,4 @@ All Markdown except this file lives under **`docs/`**.
 | Architecture | [docs/architecture.md](./docs/architecture.md) |
 | AI workflow | [docs/ai-workflow.md](./docs/ai-workflow.md) |
 | Submission checklist | [docs/submission/checklist.md](./docs/submission/checklist.md) |
-| AI / agent guide | [docs/AGENTS.md](./docs/AGENTS.md) |
+| AI / agent guide | [AGENTS.md](./AGENTS.md) |

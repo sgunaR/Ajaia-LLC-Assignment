@@ -6,7 +6,7 @@ Base URL (local): **`http://localhost:3000`**
 |--------|------|
 | OpenAPI 3 (Swagger) | [openapi.yaml](./openapi.yaml) — also at [/openapi.yaml](http://localhost:3000/openapi.yaml) when the app is running |
 | VS Code / Cursor REST Client | [api.http](./api.http) |
-| Quick table | [AGENTS.md § API](./AGENTS.md#api-reference-quick) |
+| Quick table | [AGENTS.md § API](../AGENTS.md#api-reference-quick) |
 
 ## Authentication
 

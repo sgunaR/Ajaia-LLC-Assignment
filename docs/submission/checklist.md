@@ -1,6 +1,6 @@
 # Submission checklist
 
-Use this file as the assignment **SUBMISSION.md** when packaging your Google Drive folder (only `README.md` lives at the repo root).
+Use this file as the assignment **SUBMISSION.md** when packaging your Google Drive folder. Root docs: `README.md`, `AGENTS.md`.
 
 ## Included in this folder
 
@@ -11,7 +11,7 @@ Use this file as the assignment **SUBMISSION.md** when packaging your Google Dri
 | Architecture note | [architecture.md](../architecture.md) |
 | AI workflow note | [ai-workflow.md](../ai-workflow.md) |
 | Documentation index | [docs/README.md](../README.md) |
-| Agent guide | [AGENTS.md](../AGENTS.md) |
+| Agent guide | [AGENTS.md](../../AGENTS.md) |
 | Walkthrough video URL | [video-url.txt](./video-url.txt) — **replace before submit** |
 | Demo credentials | [README § Demo accounts](../../README.md#demo-accounts-sharing-flow) |
 
