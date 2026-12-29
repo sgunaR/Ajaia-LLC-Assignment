@@ -4,7 +4,13 @@ A lightweight collaborative document editor built for the Ajaia full-stack assig
 
 ## Live demo
 
-Deploy using the [Deployment](#deployment) section below, then paste your walkthrough URL in [docs/submission/video-url.txt](./docs/submission/video-url.txt) and your submission form.
+| | |
+|--|--|
+| **App** | https://ajaia-llc-assignment.onrender.com |
+| **Walkthrough video** | https://youtu.be/LorN38GQBm8 |
+| **API (Swagger)** | https://ajaia-llc-assignment.onrender.com/api-docs |
+
+Local setup and deploy: see sections below. Submission checklist: [`SUBMISSION.md`](./SUBMISSION.md).
 
 ## Demo accounts (sharing flow)
 
@@ -122,7 +128,7 @@ docker run -d -p 3000:3000 -v ajaia-data:/data \
 
 ## Documentation
 
-Root Markdown: **`README.md`**, **`AGENTS.md`**. Other docs live under **`docs/`**.
+Root: **`README.md`**, **`AGENTS.md`**, **`SUBMISSION.md`**, **`VIDEO_URL.txt`**. Other docs under **`docs/`**.
 
 | Doc | Link |
 |-----|------|

@@ -14,7 +14,7 @@ Project docs live here. Root also has **[README.md](../README.md)** and **[AGENT
 | [architecture.md](./architecture.md) | Reviewers, engineers | Scope, tradeoffs, data model, key code paths |
 | [ai-workflow.md](./ai-workflow.md) | Reviewers | How AI tools were used on this assignment |
 | [submission/checklist.md](./submission/checklist.md) | You, reviewers | Submission checklist (replaces root `SUBMISSION.md`) |
-| [submission/video-url.txt](./submission/video-url.txt) | You | Public walkthrough link |
+| [submission/video-url.txt](./submission/video-url.txt) | Reviewers | https://youtu.be/LorN38GQBm8 |
 | [deployment-render.md](./deployment-render.md) | Deploy | Render + persistent disk |
 
 ## Sample assets (not docs)

@@ -21,7 +21,7 @@ The app is **ready for Render** with `render.yaml` and `scripts/render-start.sh`
 
 After deploy, set **`SESSION_SECRET`** in the dashboard if you did not use `generateValue`, and confirm it is **at least 32 characters**.
 
-Swagger: `https://<your-service>.onrender.com/api-docs`
+Swagger: `https://ajaia-llc-assignment.onrender.com/api-docs`
 
 ## Option B — Docker Web Service (manual UI)
 
@@ -46,7 +46,7 @@ Our `Dockerfile` stores SQLite at `file:/data/prod.db`. Without a disk, data is 
 
 **Health check path (optional):** `/login`
 
-After deploy: `https://<service>.onrender.com/login` and `/api-docs`.
+After deploy: `https://ajaia-llc-assignment.onrender.com/login` and `/api-docs`.
 
 ## Option C — Manual Node Web Service
 

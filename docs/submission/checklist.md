@@ -1,6 +1,6 @@
 # Submission checklist
 
-Use this file as the assignment **SUBMISSION.md** when packaging your Google Drive folder. Root docs: `README.md`, `AGENTS.md`.
+Use **[SUBMISSION.md](../../SUBMISSION.md)** at repo root (or this checklist) for Google Drive. Root docs: `README.md`, `AGENTS.md`, `VIDEO_URL.txt`.
 
 ## Included in this folder
 
@@ -12,16 +12,14 @@ Use this file as the assignment **SUBMISSION.md** when packaging your Google Dri
 | AI workflow note | [ai-workflow.md](../ai-workflow.md) |
 | Documentation index | [docs/README.md](../README.md) |
 | Agent guide | [AGENTS.md](../../AGENTS.md) |
-| Walkthrough video URL | [video-url.txt](./video-url.txt) — **replace before submit** |
+| Walkthrough video URL | https://youtu.be/LorN38GQBm8 · [video-url.txt](./video-url.txt) |
 | Demo credentials | [README § Demo accounts](../../README.md#demo-accounts-sharing-flow) |
 
 ## Live product URL
 
-**Replace with your deployed URL before submit**, for example:
+https://ajaia-llc-assignment.onrender.com
 
-`https://<your-service>.up.railway.app`
-
-Deploy steps: see [README § Deployment](../../README.md#deployment).
+Deploy notes: [deployment-render.md](../deployment-render.md) · [README § Deployment](../../README.md#deployment)
 
 ## What works end-to-end
 
@@ -37,8 +35,8 @@ Deploy steps: see [README § Deployment](../../README.md#deployment).
 
 | Item | Status |
 |------|--------|
-| Live URL in form | **You must deploy** and paste link |
-| Walkthrough video | **You must record** 3–5 min Loom/YouTube |
+| Live URL | https://ajaia-llc-assignment.onrender.com |
+| Walkthrough video | https://youtu.be/LorN38GQBm8 |
 | `.docx` formatting | Text only via Mammoth |
 | Role-based permissions | All shares can edit |
 
